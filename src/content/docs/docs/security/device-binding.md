@@ -9,7 +9,7 @@ SOAJS can bind a token to the device that obtained it. The client sends a stable
 
 ## How the device id is captured
 
-When a client logs in, `soajs.oauth` copies the `device-id` request header onto the token's user record as `user.deviceId`. This applies to the password grant (`POST /token`, `POST /token/email`), PIN login (`POST /pin`), phone login (`POST /token/phone` then `POST /token/phone/code`), third-party login and `POST /token/auto/:id`.
+When a client logs in, `soajs.oauth` copies the `device-id` request header onto the token's user record as `user.deviceId`. This applies to the password grant (`POST /token`, `POST /token/email`), phone login (`POST /token/phone` then `POST /token/phone/code`), third-party login and `POST /token/auto/:id`.
 
 [Restricted tokens](/docs/security/restricted-tokens/) are the exception: the device id comes from the `deviceId` body field, because the headers on that call belong to the calling service.
 

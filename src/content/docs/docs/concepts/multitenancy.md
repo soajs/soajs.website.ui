@@ -36,7 +36,7 @@ Multitenant API (group `Product`): `POST /product`, `POST /product/package`, `PU
 | `name`, `description` | Labels. |
 | `type` | `product` or `client`. A `client` tenant belongs to a main tenant (`mainTenant` when created); the main tenant's `id` and `code` are forwarded to services as `tenant.main`. |
 | `profile` | Free-form object. Forwarded to services that set `tenant_Profile: true`. Updated with `PUT /tenant/profile`. |
-| `oauth` | The tenant's OAuth settings: `secret`, `redirectURI`, `grants`, `disabled`, `type`, `loginMode`, `pin`. Updated with `PUT /tenant/oauth`. |
+| `oauth` | The tenant's OAuth settings: `secret`, `redirectURI`, `grants`, `disabled`, `type`, `loginMode`. Updated with `PUT /tenant/oauth`. |
 | `applications` | The tenant's subscriptions (below). |
 
 A locked tenant is flagged `locked` and the flag is forwarded to services.

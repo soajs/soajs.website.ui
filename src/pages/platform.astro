@@ -118,7 +118,7 @@ const aclExample = `{
 			<div>
 				<ul class="checks">
 					<li><strong>OAuth 2.0, per tenant.</strong> Access and refresh tokens, with the signed-in user and their groups forwarded to your service on <code>req.soajs.urac</code>.</li>
-					<li><strong>Every login method.</strong> Username and password, LDAP, OpenAM, social providers, Azure AD, PIN, or phone number with a one-time code.</li>
+					<li><strong>Every login method.</strong> Username and password, LDAP, OpenAM, social providers, Azure AD, or phone number with a one-time code.</li>
 					<li><strong>Users and groups.</strong> URAC manages users, groups, invitations and per-user access, separately for each tenant.</li>
 					<li><strong>Restricted tokens.</strong> A signed-in mobile app can authorise a web app on another tenant and product without a new login, and the token only works where it was issued. <a href="/docs/security/restricted-tokens/">How it works</a></li>
 					<li><strong>Device-bound tokens.</strong> Tokens can be tied to a device ID that the gateway checks on refresh and on every private call. <a href="/docs/security/device-binding/">Details</a></li>
@@ -177,7 +177,7 @@ const aclExample = `{
 					<li><strong>Maintenance.</strong> Gateway-wide maintenance mode, and a maintenance port on the gateway and every service for readiness checks and registry reload.</li>
 					<li><strong>Activity tracking.</strong> Last-seen per user, with triggers by service, method or API.</li>
 					<li><strong>Safe logs.</strong> Error logs with sensitive values redacted.</li>
-					<li><strong>Go build.</strong> The same gateway written in Go, released as 4.4.34. It answers as the Node.js gateway does, checked request by request, and reads the latest data schema only. <a href="/docs/gateway/node-vs-go/">Compare the two</a></li>
+					<li><strong>Go build.</strong> The same gateway written in Go, released as 4.4.35. It answers as the Node.js gateway does, checked request by request, and reads the latest data schema only. <a href="/docs/gateway/node-vs-go/">Compare the two</a></li>
 				</ul>
 			</div>
 		</article>

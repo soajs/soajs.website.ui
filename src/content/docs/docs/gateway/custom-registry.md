@@ -10,7 +10,7 @@ The custom registry holds named settings per environment, in the `custom_registr
 | Entry | Holds |
 |---|---|
 | `gateway` | The gateway features: maintenance mode, traffic, cache, idempotency, call events, MCP, and more. |
-| `oauth` | Roaming between environments, and the PIN login routes. |
+| `oauth` | Roaming between environments. |
 | `urac` | Where users are stored, and the tenant access resolvers. |
 
 Every other entry belongs to your services. The gateway passes them on untouched.
@@ -262,22 +262,15 @@ Reports go to the `soamonitor` service, version 1. The body and the response kep
 | Key | Type | Description |
 |---|---|---|
 | `roaming.services.<service>.whitelistips` | string[] | Gateway IPs allowed to send roaming calls to this service: calls a gateway of another environment forwards with the user it has already checked. |
-| `pinWrapper.servicename`, `pinWrapper.apiname` | string | The route a user logged in without their PIN may call to enter it. |
-| `pinWhitelist.<service>.<method>.apis` | string[] | More routes allowed before the PIN is entered. |
-| `pinWhitelist.<service>.<method>.regex` | string[] | The same, as regular expressions. |
 
 ```json
 {
   "name": "oauth",
   "value": {
-    "roaming": {"services": {"orders": {"whitelistips": ["10.0.12.4"]}}},
-    "pinWrapper": {"servicename": "auth", "apiname": "/pin/login"},
-    "pinWhitelist": {"auth": {"get": {"apis": ["/pin/status"], "regex": []}}}
+    "roaming": {"services": {"orders": {"whitelistips": ["10.0.12.4"]}}}
   }
 }
 ```
-
-See [PIN login](/docs/security/oauth/#pin-login).
 
 ## The `urac` entry
 

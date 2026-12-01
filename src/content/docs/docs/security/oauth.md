@@ -1,6 +1,6 @@
 ---
 title: OAuth
-description: Access and refresh tokens, login options (local, third-party, LDAP, OpenAM, phone, PIN) and token revocation in soajs.oauth.
+description: Access and refresh tokens, login options (local, third-party, LDAP, OpenAM, phone) and token revocation in soajs.oauth.
 sidebar:
   order: 1
 ---
@@ -118,16 +118,6 @@ Configure each strategy in the key configuration under `oauth.passportLogin.<str
 
 The code lifetime defaults to two days. Override it with `oauth.tokenExpiryTTL` in the key configuration or in the `oauth` custom registry entry (milliseconds).
 
-## PIN login
-
-When a tenant enables PIN for a product (`pin.<product>.enabled` in the tenant OAuth settings), a token obtained with username and password only reaches:
-
-- `POST /oauth/pin` (exchange the PIN for a PIN-logged-in token),
-- the custom PIN route set in the `oauth` custom registry entry as `pinWrapper` (`servicename`, `apiname`),
-- APIs listed in `pinWhitelist` in the same entry, per service and method (`apis`, `regex`).
-
-Any other call returns `145` (You need to be logged in with pin to access this System).
-
 ## Server-to-server tokens
 
 These routes are in API group `Internal`. Do not grant them in a package ACL; call them from your own services over `interConnect`.
@@ -165,8 +155,6 @@ A tenant (or the environment `serviceConfig.oauth`) can set the OAuth `type` to 
 | 415 | You are not allowed to mint a token for another user |
 | 416 | The minted user record is missing a required field |
 | 417 | A reserved field was supplied in claims |
-| 450 | You do not have privileges to enable pin login |
-| 451 | Pin login is not available for this account |
 | 599 | Token has expired. |
 | 600 | Error in generating oAUth Token. |
 | 700–705 | LDAP login errors |
