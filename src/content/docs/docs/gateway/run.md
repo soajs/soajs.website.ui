@@ -51,7 +51,7 @@ Node.js 24 is the version the gateway is tested with.
 
 ### Docker
 
-The image is `soajsorg/gateway`, tagged with the version (`4.3.33`), `4.x` and `latest`. The working directory is the code, `/opt/soajs/soajs.controller/`, and the default command is a shell, so give it `node .`:
+The image is `soajsorg/gateway`, tagged with the version (`4.3.34`), `4.x` and `latest`. The working directory is the code, `/opt/soajs/soajs.controller/`, and the default command is a shell, so give it `node .`:
 
 ```bash
 docker run --rm \
@@ -59,12 +59,12 @@ docker run --rm \
   -e SOAJS_PROFILE=/opt/soajs/profile/soajsprofile \
   -v /path/to/soajsprofile:/opt/soajs/profile/soajsprofile:ro \
   -p 4000:4000 -p 5000:5000 \
-  soajsorg/gateway:4.3.33 node .
+  soajsorg/gateway:4.3.34 node .
 ```
 
 ### Helm
 
-The `soajs-controller` chart in [soajs.helm](https://github.com/soajs/soajs.helm) deploys the gateway in the `dashboard` environment. The image tag is the chart's `appVersion` (4.3.33). The pod sets:
+The `soajs-controller` chart in [soajs.helm](https://github.com/soajs/soajs.helm) deploys the gateway in the `dashboard` environment. The image tag is the chart's `appVersion` (4.3.34). The pod sets:
 
 | Variable | Value |
 |---|---|
@@ -104,7 +104,7 @@ The gateway's own port is not an environment variable. It is `services.config.po
 
 ### Docker
 
-The image is `soajsorg/gateway-go`, tagged `4.4.36`, `4.x` and `latest`. It runs as a non-root user, and its entry point is the gateway, so no command is needed.
+The image is `soajsorg/gateway-go`, tagged `4.4.37`, `4.x` and `latest`. It runs as a non-root user, and its entry point is the gateway, so no command is needed.
 
 ```bash
 docker run --rm \
@@ -112,7 +112,7 @@ docker run --rm \
   -e SOAJS_PROFILE=/opt/soajs/profile/soajsprofile \
   -v /path/to/soajsprofile:/opt/soajs/profile/soajsprofile:ro \
   -p 4000:4000 -p 5000:5000 \
-  soajsorg/gateway-go:4.4.36
+  soajsorg/gateway-go:4.4.37
 ```
 
 ### From source

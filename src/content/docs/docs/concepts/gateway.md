@@ -128,7 +128,7 @@ The maintenance server listens on the data port plus `serviceConfig.ports.mainte
 
 ## Built-in gateway routes
 
-The gateway answers a few routes itself: `/soajs/acl` (the caller's ACL), `POST /soajs/mcp` ([MCP for AI agents](/docs/concepts/mcp/)) and `/soajs/proxy` (forward a call, optionally to another environment). See [Routes](/docs/gateway/routes/).
+The gateway answers a few routes itself: `/soajs/acl` (the caller's ACL), `POST /soajs/mcp` ([MCP for AI agents](/docs/concepts/mcp/)) and `/soajs/proxy` (forward a call to another environment's gateway). See [Routes](/docs/gateway/routes/).
 
 ## Configuration sources
 

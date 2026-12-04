@@ -72,6 +72,23 @@ You can apply a different strategy to one service, or to some of its APIs. The o
 | `<service>.publicAPIStrategy` / `.privateAPIStrategy` | Strategy name to use for this service. It must exist in the environment's strategies. An empty value turns throttling off for the service. |
 | `<service>.apis` | Optional list of API paths. When set, the override applies only to those paths. |
 
+A service can also take a list of such entries, to give some of its APIs their own strategy. The first entry that has a strategy for the call (public or private) and either no `apis` or `apis` that include the API wins. When none does, the environment's strategy applies.
+
+```json
+{
+  "traffic": {
+    "throttling": {
+      "authenticator": [
+        {"publicAPIStrategy": "registerCap", "apis": ["/login/register"]},
+        {"publicAPIStrategy": "loginNjoin", "apis": ["/login", "/refresh/token"]}
+      ]
+    }
+  }
+}
+```
+
+Here `/login/register` gets `registerCap` (for example a per-tenant limit), and `/login` and `/refresh/token` get `loginNjoin`. Each strategy keeps its own counters, so calls counted by one never count against another. The list form needs gateway 4.3.34 (Go 4.4.37) or later: an older gateway reads a list as no throttling for the service, so upgrade the gateways before you set it.
+
 ## Storage
 
 | Key (custom registry `gateway`) | Description |

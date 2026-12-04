@@ -76,6 +76,7 @@ Every request gets the same answer, before any key or service lookup.
 | `throttling.<service>.publicAPIStrategy` | string | | Strategy for the service's public APIs. |
 | `throttling.<service>.privateAPIStrategy` | string | | Strategy for its private APIs. |
 | `throttling.<service>.apis` | string[] | all APIs | Limits the override to these API paths. |
+| `throttling.<service>` (list) | object[] | | Several entries with the keys above; the first that matches the call wins. See [Rate limiting](/docs/traffic/rate-limiting/#per-service-overrides). |
 
 The strategies themselves are in the [environment registry](/docs/gateway/environment-registry/#throttling-strategies). A tenant key's `config.gateway.throttling` replaces this `throttling` block for that tenant. It is not merged with it.
 

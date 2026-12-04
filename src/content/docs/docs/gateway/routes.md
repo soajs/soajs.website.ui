@@ -13,7 +13,7 @@ Every request on the gateway port whose path starts with a service name goes to 
 |---|---|---|
 | [`/soajs/acl`](#soajsacl) | any | The ACL of the calling key and user. |
 | [`/soajs/mcp`](#soajsmcp) | `POST` | The MCP endpoint for AI agents. Off unless enabled. |
-| [`/soajs/proxy`](#soajsproxy) | any | Forwards a call to a URL, or to the gateway of another environment. |
+| [`/soajs/proxy`](#soajsproxy) | any | Forwards a call to the gateway of another environment. |
 | `/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server/...` | `GET` | MCP sign-in discovery documents, when `mcp.auth` is set. |
 | `/favicon.ico` | `GET` | The favicon. |
 
@@ -57,27 +57,22 @@ See [MCP for AI agents](/docs/concepts/mcp/) and the [`mcp` key](/docs/gateway/c
 
 ### `/soajs/proxy`
 
-Forwards the request to the route given in the `proxyRoute` query parameter, URL-encoded. The method, headers and body are forwarded, and the answer is streamed back.
+Forwards the request to the gateway of another environment. The method, headers and body are forwarded, and the answer is streamed back.
 
 | Parameter | Required | Description |
 |---|---|---|
-| `proxyRoute` | yes | Without `__env`: a full URL. With `__env`: a gateway route, `/<service>/<path>`. |
-| `__env` | no | Code of another environment. Also read from the `__env` header. |
-| `extKey` | no | External key to use in that environment. |
-| `tCode` | no | Code of a tenant. The gateway uses the tenant's key for that environment. Defaults to the calling key's tenant. |
+| `__env` | yes | Code of the environment. Also read from the `__env` header. |
+| `proxyRoute` | yes | The gateway route to call there, `/<service>/<path>`, URL-encoded. It must be a path starting with `/`. |
+| `extKey` | yes | The external key to use in that environment. It is sent there as the `key` header. |
 
-With `__env`, the gateway loads the other environment's registry and sends the call to its public address, `protocol://[apiPrefix.]domain:port` from the [environment record](/docs/gateway/environment-registry/#other-fields). The key is the first of:
-
-1. `extKey`, when given;
-2. the key of `tCode`'s tenant for that environment, with dashboard access;
-3. none.
+The gateway loads the environment's registry and sends the call to its public address, `protocol://[apiPrefix.]domain:port` from the [environment record](/docs/gateway/environment-registry/#other-fields), followed by `proxyRoute`. The other query parameters are passed on; `proxyRoute`, `__env` and `extKey` are not.
 
 ```bash
-curl -H "key: <external key>" \
-  "http://localhost:4000/soajs/proxy?__env=STG&proxyRoute=%2Forders%2Forders"
+curl -H "key: <external key>" -H "__env: STG" \
+  "http://localhost:4000/soajs/proxy?extKey=<STG external key>&proxyRoute=%2Forders%2Forders"
 ```
 
-The external key is optional on this route. When it is sent, it is checked as for any call. The ACL and OAuth checks do not run here. The gateway of the other environment runs them.
+The calling key is checked as for any call. The ACL checks for the forwarded call run in the other environment's gateway. A call without `__env` or with a `proxyRoute` that is not a path answers `139`; a call without `extKey` answers `137`.
 
 `/proxy/redirect` is the older name of this route. The Node.js gateway still answers it and logs that it is deprecated. The Go gateway does not.
 
