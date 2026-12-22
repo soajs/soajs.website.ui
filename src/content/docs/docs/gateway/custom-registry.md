@@ -142,6 +142,7 @@ See [Response caching](/docs/traffic/caching/).
 | `mongo.collection` | string | | The time-series collection. The gateway creates it when it is missing. |
 | `queueSize` | integer | `10000` | Events waiting to be written. When full, new events are dropped and counted. |
 | `ip` | string | `full` | The client IP in each event: `full`, `truncate` (IPv4 to /24, IPv6 to /48) or `none` (no IP). From 4.3.35 and Go 4.4.38. |
+| `subjects` | string[] | every caller | Record only calls by these kinds of caller: `agent`, `user`, `tenant`. A list with no known type records nothing. See [Call events](/docs/traffic/call-events/#record-only-some-callers). From 4.3.36 and Go 4.4.39. |
 | `services.<service>.enabled` | boolean | | With `services`, only the services enabled emit events. Without it, every service does. |
 
 ```json

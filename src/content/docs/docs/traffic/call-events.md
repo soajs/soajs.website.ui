@@ -52,6 +52,25 @@ In the environment's custom registry, entry `gateway`:
 | `mongo.db`, `mongo.collection` | The core database (by its name in the environment's databases) and the collection. |
 | `queueSize` | The most records waiting to be written; more are dropped and counted. |
 | `ip` | `full` (default), `truncate` or `none`: how much of the client IP a record keeps. From 4.3.35 and Go 4.4.38. |
+| `subjects` | Record only calls by these kinds of caller: `agent`, `user`, `tenant`. From 4.3.36 and Go 4.4.39. See below. |
 | `services` | Optional: limit records to these services. |
 
 Size `queueSize` and retention for refusals too: under misuse, calls with an unknown key are the most numerous records.
+
+### Record only some callers
+
+`subjects` limits records to some kinds of caller:
+
+- `agent`: a user whose token is [restricted](/docs/security/restricted-tokens/) to an agent;
+- `user`: any other signed-in user;
+- `tenant`: a call with no user signed in, including refusals before a user is known, such as an unknown key.
+
+With `"subjects": ["agent"]`, only agent calls are recorded; people's calls leave no record. It combines with `services`: a call is recorded only when its service is on and its caller type is listed.
+
+A typo fails closed. An unknown value is ignored and logged once at error. A list with no known type, or a value that is not a list, records nothing and is logged once at error. A missing or empty `subjects` records every caller.
+
+```json
+"events": {"enabled": true, "sink": "mongo", "ip": "none", "subjects": ["agent"], "mongo": {"db": "events", "collection": "call_events"}}
+```
+
+A gateway older than 4.3.36 (Go 4.4.39) ignores `subjects` and records every caller. Upgrade before you rely on it.
