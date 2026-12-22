@@ -141,6 +141,7 @@ See [Response caching](/docs/traffic/caching/).
 | `mongo.db` | string | | A core database of the environment, such as `gateway`. |
 | `mongo.collection` | string | | The time-series collection. The gateway creates it when it is missing. |
 | `queueSize` | integer | `10000` | Events waiting to be written. When full, new events are dropped and counted. |
+| `ip` | string | `full` | The client IP in each event: `full`, `truncate` (IPv4 to /24, IPv6 to /48) or `none` (no IP). From 4.3.35 and Go 4.4.38. |
 | `services.<service>.enabled` | boolean | | With `services`, only the services enabled emit events. Without it, every service does. |
 
 ```json
@@ -179,9 +180,11 @@ The gateway asks your check service, in the OpenID AuthZEN format, before it for
 | `timeoutMs` | integer, ms | `800` | How long to wait for an answer. |
 | `onError` | string | `deny` | `deny` (`503`) or `allow` when the check service cannot answer. |
 | `maxBodyBytes` | integer | `1048576` | The largest body of a marked call (`413` above). |
+| `subjects` | string[] | every caller | Ask only for these kinds of caller: `agent`, `user`, `tenant`. From 4.3.35 and Go 4.4.38. |
 | `services.<service>.apis` | string[] | every API | `"METHOD /route"` entries, with `:param` segments. |
 | `services.<service>.redact` | object | | Per `"METHOD /route"`, the fields sent as `"[redacted]"`, such as `body.card`. |
 | `services.<service>.onError` | string | the global `onError` | Overrides `onError` for the service. |
+| `services.<service>.subjects` | string[] | the global `subjects` | Replaces `subjects` for the service. |
 
 ```json
 "policyCheck": {

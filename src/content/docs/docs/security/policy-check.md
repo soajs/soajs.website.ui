@@ -36,6 +36,7 @@ The check runs after the key, the ACL, OAuth and the user checks (`mt`), and bef
   "timeoutMs": 800,
   "onError": "deny",
   "maxBodyBytes": 1048576,
+  "subjects": ["agent"],
   "services": {
     "orders": {
       "apis": ["POST /orders", "DELETE /orders/:id"],
@@ -54,15 +55,27 @@ The check runs after the key, the ACL, OAuth and the user checks (`mt`), and bef
 | `timeoutMs` | integer, ms | `800` | How long the gateway waits for an answer. |
 | `onError` | string | `deny` | What happens when the check service cannot answer: `deny` or `allow`. See [Errors](#errors). |
 | `maxBodyBytes` | integer | `1048576` | The largest body a marked call may have. |
+| `subjects` | string[] | every caller | Ask only for calls by these kinds of caller: `agent`, `user`, `tenant`. See [Which callers are checked](#which-callers-are-checked). From 4.3.35 and Go 4.4.38. |
 | `services.<service>.apis` | string[] | every API of the service | The APIs to check, as `"METHOD /route"` the way the service declares them, with `:param` segments. Without `apis`, every API of the service is checked, `GET` included. |
 | `services.<service>.redact` | object | | Per API (`"METHOD /route"`), the argument fields replaced with `"[redacted]"` before they are sent. |
 | `services.<service>.onError` | string | the global `onError` | Overrides `onError` for the service. |
+| `services.<service>.subjects` | string[] | the global `subjects` | Replaces `subjects` for the service. An empty list means every caller. |
 
 Services not listed are never checked.
 
 ### Which calls match
 
 A call matches an entry of `apis` when the method is the same and the path has the same number of segments. A `:param` segment matches any one segment. Other segments compare decoded and ignoring case. A trailing slash and repeated slashes are ignored. This is looser than idempotency's match on purpose: a path the service would still route to a marked API, such as `/Orders/` for `/orders`, is checked too.
+
+### Which callers are checked
+
+By default, every call to a marked API is checked. `subjects` limits the check to some kinds of caller, the same types the question sends in `subject.type`:
+
+- `agent`: a user whose token is [restricted](/docs/security/restricted-tokens/) to an agent;
+- `user`: any other signed-in user;
+- `tenant`: a call with no user signed in.
+
+With `"subjects": ["agent"]`, agents are checked and people go straight through: their calls wait for nothing and their [call events](/docs/traffic/call-events/) have no `policy` field. Unknown types are ignored; a list with no known type counts as every caller, and the gateway logs that once at error. Over [MCP](#mcp-tools), the `_approvalId` argument appears only on tools whose API is checked for the calling agent.
 
 ## The question
 
