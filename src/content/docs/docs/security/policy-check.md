@@ -111,7 +111,9 @@ The gateway sends a `POST` with a JSON body and the secret header:
     "package": "SHOP_AGENTS",
     "argsDigest": "sha256:e21a2d…",
     "mcpTool": "orders_post_orders",
-    "approvalId": null
+    "approvalId": null,
+    "idempotencyKey": "3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b",
+    "idempotencyTtlMs": 60000
   }
 }
 ```
@@ -124,6 +126,7 @@ The gateway sends a `POST` with a JSON body and the secret header:
 | `context.argsDigest` | `sha256:` and the hex SHA-256 of `METHOD`, the path, the query sorted by name, and the body bytes, joined by `\n`. It is computed before redaction, so it identifies the exact call even when fields are hidden. |
 | `context.mcpTool` | The MCP tool name when the call came through [MCP](/docs/concepts/mcp/), else `null`. |
 | `context.approvalId` | The approval id the caller repeated the call with, else `null`. |
+| `context.idempotencyKey`, `context.idempotencyTtlMs` | The call's `Idempotency-Key` and how long the gateway keeps it, when [idempotency](/docs/traffic/idempotency/) will handle the call: turned on for that API, not a `GET`, a UUID v4 key. Else `null`. The check runs before idempotency, so a replayed call is asked again; with the key, the check service can recognise the same call, for example to count it once. Over MCP, `_idempotencyKey` is that header. The key is not part of `argsDigest`. From 4.3.37 and Go 4.4.40. |
 
 To read the body before it asks, the gateway reads the whole body of a marked call, up to `maxBodyBytes`, and passes the same bytes on to the service.
 
