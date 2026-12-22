@@ -46,6 +46,7 @@ Every block is optional. A missing block leaves the feature off.
 | [`cache`](#cache) | GET response caching | [Response caching](/docs/traffic/caching/) |
 | [`events`](#events) | One call event per request | [Call events](/docs/traffic/call-events/) |
 | [`mcp`](#mcp) | `POST /soajs/mcp` for AI agents, and agent sign-in | [MCP for AI agents](/docs/concepts/mcp/) |
+| [`policyCheck`](#policycheck) | Asking your check service before marked APIs (experimental) | [Policy check](/docs/security/policy-check/) |
 | [`mt.whitelist`](#mtwhitelist) | Skipping the ACL or OAuth check for trusted IPs | below |
 | [`oauth.deviceIdCheck`](#oauthdeviceidcheck) | Turning the device check off | [Device binding](/docs/security/device-binding/) |
 | [`lastSeen`](#lastseen) | Reporting user activity | below |
@@ -165,6 +166,32 @@ See [Call events](/docs/traffic/call-events/).
 ```
 
 See [MCP for AI agents](/docs/concepts/mcp/), and [Let agents sign in](/docs/concepts/mcp/#let-agents-sign-in) for `auth`.
+
+### `policyCheck`
+
+Experimental. The gateway asks your check service, in the OpenID AuthZEN format, before it forwards a call to a marked API. The shared secret comes from `SOAJS_GATEWAY_POLICY_SECRET` or `SOAJS_GATEWAY_POLICY_SECRET_FILE`, never from the registry.
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `enabled` | boolean | off | Turns the check on. |
+| `url` | string | | The check service's evaluation endpoint. Required. |
+| `secretHeader` | string | `x-check-secret` | The header that carries the secret. |
+| `timeoutMs` | integer, ms | `800` | How long to wait for an answer. |
+| `onError` | string | `deny` | `deny` (`503`) or `allow` when the check service cannot answer. |
+| `maxBodyBytes` | integer | `1048576` | The largest body of a marked call (`413` above). |
+| `services.<service>.apis` | string[] | every API | `"METHOD /route"` entries, with `:param` segments. |
+| `services.<service>.redact` | object | | Per `"METHOD /route"`, the fields sent as `"[redacted]"`, such as `body.card`. |
+| `services.<service>.onError` | string | the global `onError` | Overrides `onError` for the service. |
+
+```json
+"policyCheck": {
+  "enabled": true,
+  "url": "https://checks.internal/access/v1/evaluation",
+  "services": {"orders": {"apis": ["POST /orders"], "redact": {"POST /orders": ["body.card"]}}}
+}
+```
+
+See [Policy check](/docs/security/policy-check/).
 
 ### `mt.whitelist`
 

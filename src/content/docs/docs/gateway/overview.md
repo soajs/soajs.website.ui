@@ -13,6 +13,7 @@ This section is the reference for running and configuring it:
 - [Environment registry](/docs/gateway/environment-registry/): ports, CORS, OAuth, throttling strategies and awareness, from the environment record.
 - [Custom registry](/docs/gateway/custom-registry/): the `gateway`, `oauth` and `urac` entries that turn features on.
 - [Routes](/docs/gateway/routes/): the built-in `/soajs/*` routes and the maintenance port.
+- [Policy check](/docs/security/policy-check/): ask your own policy service before marked APIs, and hold risky calls for approval (experimental).
 - [Node.js and Go](/docs/gateway/node-vs-go/): what the Go gateway leaves out or does differently.
 
 ## Two builds

@@ -44,13 +44,14 @@ Requests go through these middleware, in this order (from `server/controller.js`
 | 15 | `keyACL` | Resolves the ACL of the requested service from the application or the package. |
 | 16 | `gotoService` | Validates the target service and version and prepares the proxy call. |
 | 17 | `mt` | Multi-tenant security: IP whitelist, key geo and device restrictions, ACL, OAuth (the `oauth` middleware runs from here), URAC user and user ACL, service and API checks. Builds the `soajsinjectobj` header. |
-| 18 | `idempotency` | `Idempotency-Key` handling for configured write APIs. See [Idempotency](/docs/traffic/idempotency/). |
-| 19 | `traffic` | Rate limiting. See [Rate limiting](/docs/traffic/rate-limiting/). |
-| 20 | `cache` | GET response caching for configured APIs. See [Caching](/docs/traffic/caching/). |
-| 21 | `lastSeen` | When enabled, notifies a service (URAC by default) of user activity. |
-| 22 | proxy | Forwards the request to a healthy host of the service and streams the response back. |
+| 18 | `policyCheck` | Experimental. For APIs marked in the custom registry, asks your check service whether the call may go ahead: allow, refuse (`403`) or hold it for approval (`428`). See [Policy check](/docs/security/policy-check/). |
+| 19 | `idempotency` | `Idempotency-Key` handling for configured write APIs. See [Idempotency](/docs/traffic/idempotency/). |
+| 20 | `traffic` | Rate limiting. See [Rate limiting](/docs/traffic/rate-limiting/). |
+| 21 | `cache` | GET response caching for configured APIs. See [Caching](/docs/traffic/caching/). |
+| 22 | `lastSeen` | When enabled, notifies a service (URAC by default) of user activity. |
+| 23 | proxy | Forwards the request to a healthy host of the service and streams the response back. |
 
-The provisioning data (tenants, keys, packages) is loaded before middleware 9 to 18 are added, so the gateway does not serve traffic past `url` until it has loaded.
+The provisioning data (tenants, keys, packages) is loaded before middleware 9 to 19 are added, so the gateway does not serve traffic past `url` until it has loaded.
 
 ### What the service receives
 

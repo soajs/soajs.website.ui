@@ -136,6 +136,7 @@ Because the call is an ordinary API call:
 - each write gets its own idempotency key. A tool whose API has idempotency on takes an optional `_idempotencyKey` (UUID v4): an agent that retries with the same value does not run the call twice. From 4.3.26; the `Idempotency-Key` header of the MCP request is not passed on, since it would be the same for every call;
 - cached GET answers are served from the cache;
 - last-seen and monitoring record the call.
+- the [policy check](/docs/security/policy-check/) applies. A tool whose API it marks takes an optional `_approvalId`: when a call is held for approval, the tool result gives the agent the approval id and when to retry. From 4.3.34 and Go 4.4.37, experimental.
 
 ## Protocol
 

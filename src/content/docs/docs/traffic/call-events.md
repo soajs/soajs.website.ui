@@ -14,7 +14,7 @@ The gateway can write one record for each call it handles: who called, which API
   - the product, package and application of the key;
   - the signed-in user, with `agent: true` when the token is restricted to an agent.
 - **What:** the service and version, the HTTP method, and the API **route** the ACL matched (`/orders/:id`), never the raw path. A call through [MCP](/docs/concepts/mcp/) also records the tool name.
-- **Result:** the HTTP status, the SOAJS error code if any, and the duration. `idempotency: "replay"` or `cache: "HIT"` marks answers the service did not produce.
+- **Result:** the HTTP status, the SOAJS error code if any, and the duration. `idempotency: "replay"` or `cache: "HIT"` marks answers the service did not produce. A call the [policy check](/docs/security/policy-check/) saw has `policy` (`allow`, `deny`, `pending` or `error`) and, when there is one, its `approvalId`.
 - **When and from where:** the time and the client IP.
 
 A record never holds request or response bodies, query values, headers, tokens or keys.
