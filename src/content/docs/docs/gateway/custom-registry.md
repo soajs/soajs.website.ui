@@ -46,7 +46,7 @@ Every block is optional. A missing block leaves the feature off.
 | [`cache`](#cache) | GET response caching | [Response caching](/docs/traffic/caching/) |
 | [`events`](#events) | One call event per request | [Call events](/docs/traffic/call-events/) |
 | [`mcp`](#mcp) | `POST /soajs/mcp` for AI agents, and agent sign-in | [MCP for AI agents](/docs/concepts/mcp/) |
-| [`policyCheck`](#policycheck) | Asking your check service before marked APIs (experimental) | [Policy check](/docs/security/policy-check/) |
+| [`policyCheck`](#policycheck) | Asking your check service before marked APIs | [Policy check](/docs/security/policy-check/) |
 | [`mt.whitelist`](#mtwhitelist) | Skipping the ACL or OAuth check for trusted IPs | below |
 | [`oauth.deviceIdCheck`](#oauthdeviceidcheck) | Turning the device check off | [Device binding](/docs/security/device-binding/) |
 | [`lastSeen`](#lastseen) | Reporting user activity | below |
@@ -169,7 +169,7 @@ See [MCP for AI agents](/docs/concepts/mcp/), and [Let agents sign in](/docs/con
 
 ### `policyCheck`
 
-Experimental. The gateway asks your check service, in the OpenID AuthZEN format, before it forwards a call to a marked API. The shared secret comes from `SOAJS_GATEWAY_POLICY_SECRET` or `SOAJS_GATEWAY_POLICY_SECRET_FILE`, never from the registry.
+The gateway asks your check service, in the OpenID AuthZEN format, before it forwards a call to a marked API. The shared secret comes from `SOAJS_GATEWAY_POLICY_SECRET` or `SOAJS_GATEWAY_POLICY_SECRET_FILE`, never from the registry.
 
 | Key | Type | Default | Description |
 |---|---|---|---|

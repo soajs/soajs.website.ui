@@ -44,7 +44,7 @@ Requests go through these middleware, in this order (from `server/controller.js`
 | 15 | `keyACL` | Resolves the ACL of the requested service from the application or the package. |
 | 16 | `gotoService` | Validates the target service and version and prepares the proxy call. |
 | 17 | `mt` | Multi-tenant security: IP whitelist, key geo and device restrictions, ACL, OAuth (the `oauth` middleware runs from here), URAC user and user ACL, service and API checks. Builds the `soajsinjectobj` header. |
-| 18 | `policyCheck` | Experimental. For APIs marked in the custom registry, asks your check service whether the call may go ahead: allow, refuse (`403`) or hold it for approval (`428`). See [Policy check](/docs/security/policy-check/). |
+| 18 | `policyCheck` | For APIs marked in the custom registry, asks your check service whether the call may go ahead: allow, refuse (`403`) or hold it for approval (`428`). See [Policy check](/docs/security/policy-check/). |
 | 19 | `idempotency` | `Idempotency-Key` handling for configured write APIs. See [Idempotency](/docs/traffic/idempotency/). |
 | 20 | `traffic` | Rate limiting. See [Rate limiting](/docs/traffic/rate-limiting/). |
 | 21 | `cache` | GET response caching for configured APIs. See [Caching](/docs/traffic/caching/). |

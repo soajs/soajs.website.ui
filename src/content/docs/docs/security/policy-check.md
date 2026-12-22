@@ -5,9 +5,7 @@ sidebar:
   order: 4
 ---
 
-:::caution[Experimental]
-The policy check is in the Node.js gateway from 4.3.34 and the Go gateway from 4.4.37. Its configuration and the question it sends can still change in a minor release.
-:::
+The policy check is in the Node.js gateway from 4.3.34 and the Go gateway from 4.4.37.
 
 The ACL decides which APIs a key and a user may call. The policy check decides whether **this call**, with these arguments, may go ahead. Use it for actions that need a rule or a person: a refund above an amount, a delete, an order placed by an AI agent.
 
