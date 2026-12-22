@@ -153,6 +153,12 @@ Only `SOAJS_PROFILE` is required; every other variable is optional.
 
 The Go gateway does not read `SOAJS_MONGO_CON_KEEPALIVE` or `SOAJS_SOLO`. Its connections always stay open, and it always reads MongoDB. It does not read `SOAJS_MONGO_URI` either: the profile file and the registry say where every database is. Only the repository's `schemacheck` tool reads `SOAJS_MONGO_URI`, when you run it by hand, so leave it out of the gateway's deployment.
 
+## Behind a proxy or load balancer
+
+The gateway takes the client IP from the `X-Real-IP` header, else the first entry of `X-Forwarded-For`, else the address of the connection. That IP is used by the IP ban list, the IP whitelist (`mt.whitelist`), a key's `geo` allow and deny lists, IP-based rate limiting and call events.
+
+Have the proxy or load balancer in front of the gateway set these headers to the real client address, replacing any value the client sent, and keep the gateway's ports reachable only through it. Otherwise the gateway sees whatever address a caller writes in these headers.
+
 ## Ports
 
 | | Node.js | Go |

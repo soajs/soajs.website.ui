@@ -31,7 +31,7 @@ Requests go through these middleware, in this order (from `server/controller.js`
 | 2 | `cors` | When `serviceConfig.cors.enabled` is on in the environment registry, answers `OPTIONS` preflights with `204` and sets `Access-Control-*` headers on other requests. |
 | 3 | `favicon` | Serves `/favicon.ico`. |
 | 4 | `response` | Adds the response helpers (`controllerResponse`, `buildResponse`). |
-| 5 | `enhancer` | Adds request helpers such as client IP and user-agent lookup. |
+| 5 | `enhancer` | Adds request helpers such as client IP and user-agent lookup. See [Behind a proxy or load balancer](/docs/gateway/run/#behind-a-proxy-or-load-balancer) for where the client IP comes from. |
 | 6 | `ip2ban` | Rejects client IPs listed in the custom registry with `403`. See [Rate limiting](/docs/traffic/rate-limiting/#ip-ban-list). |
 | 7 | `maintenanceMode` | Returns a maintenance response for every request when maintenance mode is on (see below). |
 | 8 | MCP discovery | Serves the `/.well-known/oauth-*` documents of the MCP sign-in, when `mcp.auth` is set. See [MCP for AI agents](/docs/concepts/mcp/). |
