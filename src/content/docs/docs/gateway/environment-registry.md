@@ -27,7 +27,7 @@ Every key below is read by both gateways unless the row says otherwise.
 
 | Key | Type | Description |
 |---|---|---|
-| `healthCheckInterval` | integer, ms | How often the gateway checks the hosts of each service. |
+| `healthCheckInterval` | integer, ms | How often the gateway checks the hosts of each service (not with Kubernetes awareness). Before Node gateway 4.3.39, a value of 5000 could mark healthy hosts unhealthy for one interval at a time; upgrade rather than change the interval. |
 | `autoRelaodRegistry` | integer, ms | How often the registry is reloaded. The key is spelled `autoRelaodRegistry`. |
 | `maxLogCount` | integer | How many failed checks are logged per host before the gateway stops logging them. |
 | `autoRegisterService` | boolean | Whether the gateway registers its own host. |
