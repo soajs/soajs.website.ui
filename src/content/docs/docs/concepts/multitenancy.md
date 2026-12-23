@@ -67,7 +67,7 @@ The `device` and `geo` objects on an external key restrict where the key can be 
 }
 ```
 
-`geo` entries are IPs or CIDR ranges matched against the client IP; a mismatch returns error `155` (Geographic location forbidden). `device` entries are matched against the parsed `User-Agent` (`family`, `major`, `minor`, `patch`, `os`); a mismatch returns error `156` (Device forbidden). Deny lists are checked before allow lists. Both checks are skipped for IPs in the gateway's `mt.whitelist` when `whitelist.acl` is on.
+`geo` entries are IPv4 or IPv6 addresses or CIDR ranges matched against the client IP; an entry of the other IP family doesn't match, so an allow list needs IPv6 ranges for IPv6 clients; a mismatch returns error `155` (Geographic location forbidden). `device` entries are matched against the parsed `User-Agent` (`family`, `major`, `minor`, `patch`, `os`); a mismatch returns error `156` (Device forbidden). Deny lists are checked before allow lists. Both checks are skipped for IPs in the gateway's `mt.whitelist` when `whitelist.acl` is on.
 
 ## How the gateway resolves a call
 

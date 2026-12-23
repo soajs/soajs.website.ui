@@ -156,6 +156,6 @@ The custom registry entry `gateway` can let trusted networks skip ACL and/or OAu
 
 | Key | Description |
 |---|---|
-| `ips` | IPs or CIDR ranges. |
+| `ips` | IPv4 or IPv6 addresses or CIDR ranges. An entry of the other IP family doesn't match. |
 | `acl` | When `true`, matching IPs skip the geo, device, service and API checks. |
 | `oauth` | When `true`, matching IPs skip access token validation. |

@@ -38,7 +38,7 @@ Strategies live in the environment record under `services.config.throttling` (`r
 |---|---|
 | `publicAPIStrategy` | Strategy name applied to public APIs. Empty or missing turns throttling off for them. |
 | `privateAPIStrategy` | Strategy name applied to private APIs. Empty or missing turns throttling off for them. |
-| `<strategy>.type` | `1`: count per tenant and client IP. Any other value: count per tenant across all IPs. |
+| `<strategy>.type` | `1`: count per tenant and client IP; an IPv6 client counts by its /64 network (from 4.3.38 / Go 4.4.41), so it can't dodge the limit by changing addresses inside it. Any other value: count per tenant across all IPs. |
 | `<strategy>.window` | Window length in milliseconds. The counter resets when the window has elapsed since its first request. |
 | `<strategy>.limit` | Maximum requests per window. |
 | `<strategy>.retries` | When over the limit, how many times the gateway waits and checks again before rejecting. |
