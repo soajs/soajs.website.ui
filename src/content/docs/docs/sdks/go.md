@@ -7,12 +7,12 @@ sidebar:
 
 `github.com/soajs/soajs.golang` loads the environment registry from the gateway, keeps it reloaded, and decodes the gateway's `soajsinjectobj` header into a context value on every request. It works with `net/http` handlers and anything that accepts them (the repository has a Gin example).
 
-Requires Go 1.21 or later. Current version: v1.0.5.
+Requires Go 1.21 or later. Current version: v1.0.6.
 
 ## Install
 
 ```bash
-go get github.com/soajs/soajs.golang@v1.0.5
+go get github.com/soajs/soajs.golang@v1.0.6
 ```
 
 Releases before v1.0.5 are from 2019: use v1.0.5 or later for the API on this page.
@@ -123,7 +123,7 @@ soa, ok := r.Context().Value(soajsgo.SoajsKey).(soajsgo.ContextData)
 ## Registry
 
 ```go
-db, err := registry.Database("orders")    // db.Prefix, db.Servers, ...
+db, err := registry.Database("orders")    // db.Prefix, db.Server, db.Protocol, ...
 dbs, err := registry.Databases()
 svc, err := registry.Service("payment")   // svc.Port, ...
 res, err := registry.Resource("cache")
@@ -131,6 +131,8 @@ one, err := registry.GetCustom("myconfig") // *soajsgo.CustomRegistry
 all, err := registry.GetCustom("")         // soajsgo.CustomRegistries
 err = registry.Reload()
 ```
+
+A database entry carries its cluster's connection scheme in `Protocol` (v1.0.6 and later): `"mongodb+srv://"` for an SRV cluster, whose servers have a host and no port; empty means `"mongodb://"`.
 
 With auto-reload on, the registry reloads on the interval in `serviceConfig.awareness.autoReloadRegistry` (milliseconds, minimum one second), or every hour if it is not set.
 
