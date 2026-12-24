@@ -7,12 +7,12 @@ sidebar:
 
 `github.com/soajs/soajs.golang` loads the environment registry from the gateway, keeps it reloaded, and decodes the gateway's `soajsinjectobj` header into a context value on every request. It works with `net/http` handlers and anything that accepts them (the repository has a Gin example).
 
-Requires Go 1.21 or later. Current version: v1.0.6.
+Requires Go 1.21 or later. Current version: v1.0.7.
 
 ## Install
 
 ```bash
-go get github.com/soajs/soajs.golang@v1.0.6
+go get github.com/soajs/soajs.golang@v1.0.7
 ```
 
 Releases before v1.0.5 are from 2019: use v1.0.5 or later for the API on this page.
@@ -133,6 +133,8 @@ err = registry.Reload()
 ```
 
 A database entry carries its cluster's connection scheme in `Protocol` (v1.0.6 and later): `"mongodb+srv://"` for an SRV cluster, whose servers have a host and no port; empty means `"mongodb://"`.
+
+`registry.ServiceConfig.OAuth` (v1.0.7 and later) holds the oauth token settings, `Grants`, `AccessTokenLifetime` and `RefreshTokenLifetime` (seconds), or is nil when the environment sets none. A value of another type is left zero rather than failing the registry load.
 
 With auto-reload on, the registry reloads on the interval in `serviceConfig.awareness.autoReloadRegistry` (milliseconds, minimum one second), or every hour if it is not set.
 
