@@ -280,13 +280,15 @@ Nothing is injected when the block is off, when the call's product is neither a 
 | `renewReqMonitorOff` | boolean | `false` | `true` turns off the request timeout renewal: a service gets `requestTimeout` once. |
 | `monitor.whitelist` | string[] | | Only these services are monitored. Wins over `blacklist`. |
 | `monitor.blacklist` | string[] | | These services are not monitored. |
-| `monitor.req_info`, `req_header`, `req_query`, `req_body`, `req_response` | boolean | | What the report holds. A report is sent only with `req_response`. |
+| `monitor.req_info`, `req_header`, `req_query`, `req_body`, `req_response` | boolean | | What the report holds besides the fields every report has. `req_body` adds the request body and `req_response` the response; keep both off unless you need them, since bodies and responses can carry passwords and tokens. Before 4.3.40 / Go 4.4.43 a report was sent only with `req_response`. |
 | `monitor.buffer.time`, `buffer.limit` | integer | | Send reports in batches, every `time` ms or every `limit` reports. |
+
+With `monitor` set, every request to a monitored service sends a report with the service, version, route, method, the status code the client got (`status`), the client IP (`ip`) and timings. Without `req_header` the report still carries the `soajsinjectobj` header, and only that one, so soamonitor can record the tenant, application and user; soamonitor 1.3.2 and later store it masked. Deploy soamonitor 1.3.3 or later before gateway 4.3.40 / Go 4.4.43.
 
 Reports go to the `soamonitor` service, version 1. The body and the response kept for a report are capped by `SOAJS_MAX_BODY_SIZE` and `SOAJS_MAX_RESPONSE_SIZE`.
 
 ```json
-"gotoService": {"monitor": {"blacklist": ["oauth", "urac"], "req_info": true, "req_response": true}}
+"gotoService": {"monitor": {"blacklist": ["soamonitor"], "req_info": true, "req_header": true, "req_query": true}}
 ```
 
 ## The `oauth` entry
