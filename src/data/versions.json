@@ -390,43 +390,43 @@
           "repo": "soajs.oauth",
           "ver": "3.x",
           "msVer": 1,
-          "semVer": "3.1.36"
+          "semVer": "3.1.37"
         },
         {
           "repo": "soajs.multitenant",
           "ver": "2.x",
           "msVer": 1,
-          "semVer": "2.1.23"
+          "semVer": "2.1.24"
         },
         {
           "repo": "soajs.urac",
           "ver": "4.x",
           "msVer": 3,
-          "semVer": "4.1.32"
+          "semVer": "4.1.33"
         },
         {
           "repo": "soajs.marketplace",
           "ver": "1.x",
           "msVer": 1,
-          "semVer": "1.1.19"
+          "semVer": "1.1.20"
         },
         {
           "repo": "soajs.repositories",
           "ver": "1.x",
           "msVer": 1,
-          "semVer": "1.1.16"
+          "semVer": "1.1.17"
         },
         {
           "repo": "soajs.infra",
           "ver": "1.x",
           "msVer": 1,
-          "semVer": "1.1.22"
+          "semVer": "1.1.23"
         },
         {
           "repo": "soajs.console",
           "ver": "1.x",
           "msVer": 1,
-          "semVer": "1.1.16"
+          "semVer": "1.1.17"
         },
         {
           "repo": "soajs.dashboard.ui",
