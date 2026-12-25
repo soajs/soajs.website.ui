@@ -376,7 +376,7 @@
       ],
       "framework": {
         "repo": "soajs",
-        "semVer": "4.1.27"
+        "semVer": "4.1.28"
       },
       "prerequisite": [],
       "repositories": [
