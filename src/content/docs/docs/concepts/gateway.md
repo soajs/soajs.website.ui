@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-The gateway (service name `controller`) is the single entry point for API traffic in an environment. It listens on the data port (4000 by default) and on a maintenance port (data port + `maintenanceInc`, 5000 by default). It comes in two builds that answer the same way: Node.js (`soajs.controller`) and Go (`soajs.controller.go`).
+The gateway (service name `controller`) is the single entry point for API traffic in an environment. It listens on the data port (4000 by default) and on a maintenance port (data port + `maintenanceInc`, 5000 by default). It comes in two builds that answer the same way: Node.js (`soajs.controller`) and Go ([gatehold/gateway](https://github.com/gatehold/gateway), maintained by Gatehold).
 
 This page explains how the gateway works. To run and configure it, see the [Gateway](/docs/gateway/overview/) section.
 

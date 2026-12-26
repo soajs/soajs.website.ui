@@ -104,7 +104,7 @@ The gateway's own port is not an environment variable. It is `services.config.po
 
 ### Docker
 
-The image is `soajsorg/gateway-go`, tagged `4.4.44`, `4.x` and `latest`. It runs as a non-root user, and its entry point is the gateway, so no command is needed.
+The image is `ghcr.io/gatehold/gateway`, tagged `4.4.45`, `4.x` and `latest`. It runs as a non-root user, and its entry point is the gateway, so no command is needed.
 
 ```bash
 docker run --rm \
@@ -112,14 +112,14 @@ docker run --rm \
   -e SOAJS_PROFILE=/opt/soajs/profile/soajsprofile \
   -v /path/to/soajsprofile:/opt/soajs/profile/soajsprofile:ro \
   -p 4000:4000 -p 5000:5000 \
-  soajsorg/gateway-go:4.4.44
+  ghcr.io/gatehold/gateway:4.4.45
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/soajs/soajs.controller.go
-cd soajs.controller.go
+git clone https://github.com/gatehold/gateway
+cd gateway
 make build    # bin/controller, needs Go 1.26 or later
 SOAJS_ENV=dev SOAJS_PROFILE=/opt/soajs/profile/soajsprofile ./bin/controller
 ```
@@ -147,7 +147,7 @@ The repository also has a Kubernetes example in `deployments/kubernetes`.
 | `SOAJS_LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error`. |
 | `SOAJS_LOG_FORMAT` | `json`, or `console` when `SOAJS_ENV` is `dev` | `console` for readable logs. |
 
-The same settings can be written in a `config.yaml` (keys such as `service_port`, `log_level`, `maintenance.port_increment`), looked up in the working directory, `./configs` and `/etc/soajs/`. Environment variables take precedence. The repository's [config.example.yaml](https://github.com/soajs/soajs.controller.go/blob/main/configs/config.example.yaml) lists every key with its default.
+The same settings can be written in a `config.yaml` (keys such as `service_port`, `log_level`, `maintenance.port_increment`), looked up in the working directory, `./configs` and `/etc/soajs/`. Environment variables take precedence. The repository's [config.example.yaml](https://github.com/gatehold/gateway/blob/main/configs/config.example.yaml) lists every key with its default.
 
 Only `SOAJS_PROFILE` is required; every other variable is optional.
 

@@ -122,4 +122,4 @@ A service's own `requestTimeout` and `requestTimeoutRenewal`, from its catalog e
 | `deployer.container.kubernetes.namespace` | With `SOAJS_DEPLOY_HA=kubernetes`, the namespace of the environment's services. |
 | `dbs` | The environment's databases. The gateway uses the core databases `oauth` (access tokens, else provision) and `gateway` (throttling, idempotency and cache stores, else provision), and the urac database named by the custom registry `urac.masterDB`. |
 
-The full schema of the record, as the Go gateway reads it, is in [environment.md](https://github.com/soajs/soajs.controller.go/blob/main/docs/data-schema/environment.md).
+The full schema of the record, as the Go gateway reads it, is in [environment.md](https://github.com/gatehold/gateway/blob/main/docs/data-schema/environment.md).

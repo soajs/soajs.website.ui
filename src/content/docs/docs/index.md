@@ -5,7 +5,7 @@ description: What SOAJS is, how a request flows through it, and the core service
 
 SOAJS is an open-source platform for building multi-tenant APIs. It is made of three parts:
 
-- **A gateway** (`soajs.controller`, also built in Go as `soajs.controller.go`) that every API call goes through. It resolves the tenant from the external key, applies the package ACL, validates the access token, enforces rate limits, and routes the call to the right microservice.
+- **A gateway** (`soajs.controller`, also built in Go as the [Gatehold gateway](https://github.com/gatehold/gateway)) that every API call goes through. It resolves the tenant from the external key, applies the package ACL, validates the access token, enforces rate limits, and routes the call to the right microservice.
 - **Core services** that provide multi-tenancy, users, OAuth 2.0, a service catalog and a management console.
 - **A framework and SDKs** for writing services: the `soajs` Node.js framework (built on Express 5), plus middleware for Node.js, Go and Python services.
 

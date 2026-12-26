@@ -20,9 +20,9 @@ This section is the reference for running and configuring it:
 
 | | Node.js | Go |
 |---|---|---|
-| Repository | [soajs.controller](https://github.com/soajs/soajs.controller) | [soajs.controller.go](https://github.com/soajs/soajs.controller.go) |
-| Current version | 4.3.42 | 4.4.44 |
-| Docker image | `soajsorg/gateway` | `soajsorg/gateway-go` |
+| Repository | [soajs.controller](https://github.com/soajs/soajs.controller) | [gatehold/gateway](https://github.com/gatehold/gateway) |
+| Current version | 4.3.42 | 4.4.45 |
+| Docker image | `soajsorg/gateway` | `ghcr.io/gatehold/gateway` |
 | npm package | `soajs.controller` | none, a single binary |
 | Helm chart | `soajs-controller` in [soajs.helm](https://github.com/soajs/soajs.helm) | none yet |
 | Data it reads | every shape the console has written over time | the latest data schema only |

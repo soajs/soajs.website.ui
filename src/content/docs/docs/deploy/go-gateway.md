@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-The Go gateway ([soajs.controller.go](https://github.com/soajs/soajs.controller.go)), released as 4.4.44 with the image `soajsorg/gateway-go`, is documented in the [Gateway](/docs/gateway/overview/) section:
+The Go gateway ([gatehold/gateway](https://github.com/gatehold/gateway), open source under Apache-2.0 and maintained by Gatehold), released as 4.4.45 with the image `ghcr.io/gatehold/gateway`, is documented in the [Gateway](/docs/gateway/overview/) section:
 
 - [Overview](/docs/gateway/overview/): the Node.js and Go builds, and how to choose.
 - [Run it](/docs/gateway/run/#go-gateway): Docker, building from source, and its environment variables.
