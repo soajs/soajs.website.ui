@@ -51,7 +51,7 @@ Node.js 24 is the version the gateway is tested with.
 
 ### Docker
 
-The image is `soajsorg/gateway`, tagged with the version (`4.3.44`), `4.x` and `latest`. The working directory is the code, `/opt/soajs/soajs.controller/`, and the default command is a shell, so give it `node .`:
+The image is `soajsorg/gateway`, tagged with the version (`4.3.45`), `4.x` and `latest`. The working directory is the code, `/opt/soajs/soajs.controller/`, and the default command is a shell, so give it `node .`:
 
 ```bash
 docker run --rm \
@@ -59,7 +59,7 @@ docker run --rm \
   -e SOAJS_PROFILE=/opt/soajs/profile/soajsprofile \
   -v /path/to/soajsprofile:/opt/soajs/profile/soajsprofile:ro \
   -p 4000:4000 -p 5000:5000 \
-  soajsorg/gateway:4.3.44 node .
+  soajsorg/gateway:4.3.45 node .
 ```
 
 ### Helm
@@ -104,7 +104,7 @@ The gateway's own port is not an environment variable. It is `services.config.po
 
 ### Docker
 
-The image is `ghcr.io/gatehold/gateway`, tagged `4.4.51`, `4.x` and `latest`. It runs as a non-root user, and its entry point is the gateway, so no command is needed.
+The image is `ghcr.io/gatehold/gateway`, tagged `4.4.55`, `4.x` and `latest`. It runs as a non-root user, and its entry point is the gateway, so no command is needed.
 
 ```bash
 docker run --rm \
@@ -112,7 +112,7 @@ docker run --rm \
   -e SOAJS_PROFILE=/opt/soajs/profile/soajsprofile \
   -v /path/to/soajsprofile:/opt/soajs/profile/soajsprofile:ro \
   -p 4000:4000 -p 5000:5000 \
-  ghcr.io/gatehold/gateway:4.4.51
+  ghcr.io/gatehold/gateway:4.4.55
 ```
 
 ### From source

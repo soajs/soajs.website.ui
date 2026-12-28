@@ -21,7 +21,7 @@ This section is the reference for running and configuring it:
 | | Node.js | Go |
 |---|---|---|
 | Repository | [soajs.controller](https://github.com/soajs/soajs.controller) | [gatehold/gateway](https://github.com/gatehold/gateway) |
-| Current version | 4.3.44 | 4.4.51 |
+| Current version | 4.3.45 | 4.4.55 |
 | Docker image | `soajsorg/gateway` | `ghcr.io/gatehold/gateway` |
 | npm package | `soajs.controller` | none, a single binary |
 | Helm chart | `soajs-controller` in [soajs.helm](https://github.com/soajs/soajs.helm) | none yet |

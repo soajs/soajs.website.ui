@@ -376,7 +376,7 @@
       ],
       "framework": {
         "repo": "soajs",
-        "semVer": "4.1.28"
+        "semVer": "4.1.29"
       },
       "prerequisite": [],
       "repositories": [
@@ -384,7 +384,7 @@
           "repo": "soajs.controller",
           "ver": "4.x",
           "msVer": 1,
-          "semVer": "4.3.44"
+          "semVer": "4.3.45"
         },
         {
           "repo": "soajs.oauth",
